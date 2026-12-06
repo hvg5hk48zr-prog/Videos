@@ -97,7 +97,10 @@ def hook_png(path):
     hl.shadow(d, (W / 2, 660), "10 YEARS", hl.font(170), hl.WHITE)
     d.rectangle([W / 2 - 330, 870, W / 2 + 330, 884], fill=hl.RED)
     hl.shadow(d, (W / 2, 920), "WORKSHOP WITH", hl.font(80), hl.YELLOW)
-    hl.shadow(d, (W / 2, 1020), "PROF. GESITO", hl.font(150), hl.YELLOW)
+    size = 150
+    while d.textlength("PROF. GESITO", font=hl.font(size)) > 960:
+        size -= 4
+    hl.shadow(d, (W / 2, 1020), "PROF. GESITO", hl.font(size), hl.YELLOW)
     layer.save(path)
 
 
@@ -108,7 +111,10 @@ def end_png(path):
     layer = Image.alpha_composite(layer, band.filter(ImageFilter.GaussianBlur(30)))
     d = ImageDraw.Draw(layer)
     hl.shadow(d, (W / 2, 660), "OBRIGADO,", hl.font(120), hl.WHITE)
-    hl.shadow(d, (W / 2, 800), "PROF. GESITO!", hl.font(120), hl.YELLOW)
+    size = 120
+    while d.textlength("PROF. GESITO!", font=hl.font(size)) > 960:
+        size -= 4
+    hl.shadow(d, (W / 2, 800), "PROF. GESITO!", hl.font(size), hl.YELLOW)
     d.rectangle([W / 2 - 300, 960, W / 2 + 300, 974], fill=hl.RED)
     hl.shadow(d, (W / 2, 1010), "10 YEARS OF UNGU CAPOEIRA", hl.font(56), hl.WHITE)
     hl.shadow(d, (W / 2, 1100), "AXÉ", hl.font(100), hl.RED)
