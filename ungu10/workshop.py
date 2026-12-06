@@ -1,9 +1,8 @@
-"""10 Years of Ungu Capoeira School: workshop with Prof. Jesito (about 88 s).
+"""10 Years of Ungu Capoeira School: workshop with Prof. Jesito (90 s).
 
-Video only from the six workshop clips. The soundtrack is the singing from the
-workshop roda, start to finish: IMG_5587, then IMG_5538 and IMG_5562. The last two
-clips are also shown, in sync with their own sound, for the PLAY section.
-Cuts before that land on the beat.
+Video only, from the workshop clips. The soundtrack is Prof. Jesito's singing in the
+opening circle (IMG_5521) from start to finish; shots of that clip play in sync with it,
+and every other cut lands on the beat.
 
     python3 ungu10/workshop.py RAW_DIR OUT.mp4
 """
@@ -15,43 +14,47 @@ import highlights as hl
 from PIL import Image, ImageDraw, ImageFilter
 
 W, H, FPS = hl.W, hl.H, hl.FPS
-XF = 0.3                     # crossfade between the bed's parts
-BED = [("IMG_5587", 0.0, 54.10), ("IMG_5538", 0.0, 22.23), ("IMG_5562", 0.0, 12.50)]
-
-# where each bed part starts in the reel
-STARTS = []
-_t = 0.0
-for _c, _a, _b in BED:
-    STARTS.append(_t)
-    _t += (_b - _a) - XF
-TOTAL = round(_t + XF - 0.1, 2)
+BED_CLIP, BED_FROM = "IMG_5521", 18.0   # Prof. Jesito's singing in the opening circle
+TOTAL = 90.0
 hl.TOTAL = TOTAL
-SYNC_FROM = STARTS[1]        # PLAY section: in-sync roda footage from here
+S = "sync"   # a shot of the bed clip itself, played in sync with the soundtrack
 
-# (clip, source start, planned duration, crop centre, section) before SYNC_FROM
+# (clip, source start or S, planned duration, crop centre, section)
 SHOTS = [
-    ("IMG_5524", 21.0, 3.0, 0.50, "hook"),
-    ("IMG_5525", 3.0, 3.0, 0.50, "hook"),
-    ("IMG_5552", 0.0, 2.8, 0.45, "LEARN"),
-    ("IMG_5525", 9.0, 2.8, 0.50, "LEARN"),
-    ("IMG_5525", 18.0, 2.6, 0.50, "LEARN"),
-    ("IMG_5525", 30.0, 2.6, 0.45, "LEARN"),
-    ("IMG_5552", 4.0, 2.4, 0.50, "LEARN"),
-    ("IMG_5524", 9.0, 2.6, 0.50, "TRAIN"),
-    ("IMG_5524", 40.5, 2.6, 0.40, "TRAIN"),
-    ("IMG_5552", 9.0, 2.4, 0.50, "TRAIN"),
-    ("IMG_5558", 2.0, 2.8, 0.50, "TRAIN"),
-    ("IMG_5524", 57.0, 2.4, 0.50, "TRAIN"),
-    ("IMG_5525", 42.0, 2.6, 0.50, "TRAIN"),
+    ("IMG_5534", 14.0, 3.0, 0.50, "hook"),
+    ("IMG_5537", 17.0, 3.0, 0.50, "hook"),
+    ("IMG_5534", 2.0, 2.8, 0.50, "LEARN"),
+    ("IMG_5537", 5.0, 2.8, 0.55, "LEARN"),
+    ("IMG_5534", 26.0, 2.6, 0.50, "LEARN"),
+    ("IMG_5525", 9.0, 2.6, 0.50, "LEARN"),
+    ("IMG_5537", 30.0, 2.6, 0.45, "LEARN"),
+    ("IMG_5534", 41.0, 2.6, 0.45, "LEARN"),
+    ("IMG_5552", 0.0, 2.4, 0.45, "LEARN"),
+    ("IMG_5537", 54.0, 2.6, 0.50, "LEARN"),
+    ("IMG_5532", 3.0, 2.6, 0.50, "TRAIN"),
+    ("IMG_5524", 21.0, 2.6, 0.50, "TRAIN"),
+    ("IMG_5557", 6.0, 2.6, 0.50, "TRAIN"),
+    ("IMG_5526", 3.0, 2.4, 0.50, "TRAIN"),
+    ("IMG_5554", 6.0, 2.6, 0.50, "TRAIN"),
+    ("IMG_5524", 40.5, 2.4, 0.40, "TRAIN"),
+    ("IMG_5523", 6.0, 2.4, 0.50, "TRAIN"),
+    ("IMG_5557", 21.0, 2.4, 0.50, "TRAIN"),
+    ("IMG_5540", 5.0, 2.4, 0.50, "TRAIN"),
+    ("IMG_5554", 15.0, 2.6, 0.50, "TRAIN"),
+    ("IMG_5527", 2.0, 2.4, 0.50, "TRAIN"),
     ("IMG_5524", 73.0, 2.6, 0.50, "TRAIN"),
-    ("IMG_5552", 13.0, 2.4, 0.50, "TRAIN"),
-    ("IMG_5524", 63.0, 2.4, 0.50, "TRAIN"),
-    ("IMG_5524", 45.0, 2.4, 0.50, "TRAIN"),
-    ("IMG_5558", 6.5, 2.4, 0.50, "TRAIN"),
-    ("IMG_5524", 78.0, 2.6, 0.50, "TRAIN"),
+    ("IMG_5521", S, 3.0, 0.50, "PLAY"),
+    ("IMG_5561", 0.0, 2.8, 0.50, "PLAY"),
+    ("IMG_5538", 0.0, 2.8, 0.50, "PLAY"),
+    ("IMG_5549", 9.0, 2.6, 0.50, "PLAY"),
+    ("IMG_5561", 21.0, 2.8, 0.50, "PLAY"),
+    ("IMG_5521", S, 2.8, 0.50, "PLAY"),
+    ("IMG_5562", 0.0, 2.6, 0.50, "PLAY"),
+    ("IMG_5560", 3.0, 2.6, 0.50, "PLAY"),
+    ("IMG_5538", 9.0, 2.8, 0.50, "PLAY"),
+    ("IMG_5561", 12.0, 2.6, 0.50, "PLAY"),
+    ("IMG_5521", S, 6.0, 0.50, "end"),
 ]
-# in-sync tail: (clip, reel start, reel end); source time = reel time - reel start
-SYNC = [("IMG_5538", STARTS[1], STARTS[2]), ("IMG_5562", STARTS[2], TOTAL)]
 NAME = "PROF. JESITO"
 
 
@@ -90,17 +93,9 @@ def end_png(path):
 
 
 def make_bed(raw, out_wav, tmp):
-    run = hl.run
-    parts = []
-    for k, (clip, a, b) in enumerate(BED):
-        p = os.path.join(tmp, f"bed{k}.wav")
-        run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(a), "-to", str(b),
-             "-i", os.path.join(raw, clip + ".MOV"), "-vn", "-ac", "2", "-ar", "48000", p])
-        parts.append(p)
-    run(["ffmpeg", "-loglevel", "error", "-y", "-i", parts[0], "-i", parts[1], "-i", parts[2],
-         "-filter_complex",
-         f"[0][1]acrossfade=d={XF}:c1=tri:c2=tri[a];[a][2]acrossfade=d={XF}:c1=tri:c2=tri,"
-         f"atrim=0:{TOTAL},afade=t=in:d=0.3,afade=t=out:st={TOTAL - 2.5}:d=2.5", out_wav])
+    hl.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(BED_FROM), "-t", str(TOTAL),
+            "-i", os.path.join(raw, BED_CLIP + ".MOV"), "-vn", "-ac", "2", "-ar", "48000",
+            "-af", f"afade=t=in:d=0.3,afade=t=out:st={TOTAL - 2.5}:d=2.5", out_wav])
 
 
 def main(raw, out):
@@ -109,24 +104,18 @@ def main(raw, out):
     bed = os.path.join(tmp, "bed.wav")
     make_bed(raw, bed, tmp)
 
-    # beat-snapped cuts for the shots before the in-sync tail
-    hl.TOTAL = SYNC_FROM
-    planned = [s[2] for s in SHOTS]
-    cuts = hl.snap_cuts([d * SYNC_FROM / sum(planned) for d in planned], bed)
-    hl.TOTAL = TOTAL
+    planned = [x[2] for x in SHOTS]
+    cuts = hl.snap_cuts([d * TOTAL / sum(planned) for d in planned], bed)
 
     segs = []
     for k, shot in enumerate(SHOTS):
         dur = cuts[k + 1] - cuts[k]
+        if shot[1] == S:
+            shot = (shot[0], BED_FROM + cuts[k], shot[2], shot[3], shot[4])
         p = os.path.join(tmp, f"seg{k:02d}.mp4")
         hl.render_segment(raw, None, shot, dur, p)
         segs.append(p)
-        print(f"{cuts[k]:6.2f}  {dur:4.2f}s  {shot[0]} @{shot[1]}  {shot[4]}")
-    for j, (clip, a, b) in enumerate(SYNC):
-        p = os.path.join(tmp, f"sync{j}.mp4")
-        hl.render_segment(raw, None, (clip, 0.0, 0, 0.5, "PLAY"), b - a, p)
-        segs.append(p)
-        print(f"{a:6.2f}  {b - a:4.2f}s  {clip} @0 (in sync)  PLAY")
+        print(f"{cuts[k]:6.2f}  {dur:4.2f}s  {shot[0]} @{shot[1]:.2f}  {shot[4]}")
     lst = os.path.join(tmp, "list.txt")
     open(lst, "w").write("".join(f"file '{p}'\n" for p in segs))
     body = os.path.join(tmp, "body.mp4")
@@ -139,17 +128,14 @@ def main(raw, out):
     overlays.append((hook, 0.25, cuts[first] - 0.05))
     seen = set()
     for k, s in enumerate(SHOTS):
-        if s[4] in ("LEARN", "TRAIN") and s[4] not in seen:
+        if s[4] in ("LEARN", "TRAIN", "PLAY") and s[4] not in seen:
             seen.add(s[4])
             png = os.path.join(tmp, s[4] + ".png")
             hl.caption_png(s[4], png)
             overlays.append((png, cuts[k] + 0.1, cuts[k] + 2.8))
-    play = os.path.join(tmp, "PLAY.png")
-    hl.caption_png("PLAY", play)
-    overlays.append((play, SYNC_FROM + 0.1, SYNC_FROM + 3.0))
     end = os.path.join(tmp, "end.png")
     end_png(end)
-    overlays.append((end, TOTAL - 6.0, TOTAL))
+    overlays.append((end, cuts[len(SHOTS) - 1] + 0.3, TOTAL))
 
     cmd = ["ffmpeg", "-loglevel", "error", "-y", "-i", body, "-i", bed]
     for p, _, _ in overlays:
