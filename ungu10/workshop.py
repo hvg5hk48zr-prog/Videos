@@ -1,8 +1,8 @@
 """10 Years of Ungu Capoeira School: workshop with Prof. Jesito (90 s).
 
-Video only, from the workshop clips. The soundtrack is Prof. Jesito's singing in the
-opening circle (IMG_5521) from start to finish; shots of that clip play in sync with it,
-and every other cut lands on the beat.
+Video only, from the workshop clips. The soundtrack is the workshop roda (IMG_5550,
+IMG_5560, IMG_5561 back to back); shots of the roda play in sync with it, and every
+other cut lands on the beat.
 
     python3 ungu10/workshop.py RAW_DIR OUT.mp4
 """
@@ -14,7 +14,14 @@ import highlights as hl
 from PIL import Image, ImageDraw, ImageFilter
 
 W, H, FPS = hl.W, hl.H, hl.FPS
-BED_CLIP, BED_FROM = "IMG_5521", 18.0   # Prof. Jesito's singing in the opening circle
+# soundtrack: the workshop roda, three clips back to back
+BED = [("IMG_5550", 0.0, 30.5), ("IMG_5560", 0.0, 33.7), ("IMG_5561", 0.0, 29.9)]
+XF = 0.3
+BED_START = []
+_t = 0.0
+for _c, _a, _b in BED:
+    BED_START.append(_t)
+    _t += (_b - _a) - XF
 TOTAL = 90.0
 hl.TOTAL = TOTAL
 S = "sync"   # a shot of the bed clip itself, played in sync with the soundtrack
@@ -43,17 +50,15 @@ SHOTS = [
     ("IMG_5554", 15.0, 2.6, 0.50, "TRAIN"),
     ("IMG_5527", 2.0, 2.4, 0.50, "TRAIN"),
     ("IMG_5524", 73.0, 2.6, 0.50, "TRAIN"),
-    ("IMG_5521", S, 3.0, 0.50, "PLAY"),
-    ("IMG_5561", 0.0, 2.8, 0.50, "PLAY"),
+    ("IMG_5560", S, 3.0, 0.50, "PLAY"),
     ("IMG_5538", 0.0, 2.8, 0.50, "PLAY"),
     ("IMG_5549", 9.0, 2.6, 0.50, "PLAY"),
-    ("IMG_5561", 21.0, 2.8, 0.50, "PLAY"),
-    ("IMG_5521", S, 2.8, 0.50, "PLAY"),
+    ("IMG_5561", S, 2.8, 0.50, "PLAY"),
     ("IMG_5562", 0.0, 2.6, 0.50, "PLAY"),
-    ("IMG_5560", 3.0, 2.6, 0.50, "PLAY"),
     ("IMG_5538", 9.0, 2.8, 0.50, "PLAY"),
-    ("IMG_5561", 12.0, 2.6, 0.50, "PLAY"),
-    ("IMG_5521", S, 6.0, 0.50, "end"),
+    ("IMG_5561", S, 2.8, 0.50, "PLAY"),
+    ("IMG_5549", 27.0, 2.6, 0.50, "PLAY"),
+    ("IMG_5561", S, 6.0, 0.50, "end"),
 ]
 NAME = "PROF. JESITO"
 
@@ -93,9 +98,22 @@ def end_png(path):
 
 
 def make_bed(raw, out_wav, tmp):
-    hl.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(BED_FROM), "-t", str(TOTAL),
-            "-i", os.path.join(raw, BED_CLIP + ".MOV"), "-vn", "-ac", "2", "-ar", "48000",
-            "-af", f"afade=t=in:d=0.3,afade=t=out:st={TOTAL - 2.5}:d=2.5", out_wav])
+    parts = []
+    for k, (clip, a, b) in enumerate(BED):
+        p = os.path.join(tmp, f"bed{k}.wav")
+        hl.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(a), "-to", str(b),
+                "-i", os.path.join(raw, clip + ".MOV"), "-vn", "-ac", "2", "-ar", "48000", p])
+        parts.append(p)
+    hl.run(["ffmpeg", "-loglevel", "error", "-y", "-i", parts[0], "-i", parts[1], "-i", parts[2],
+            "-filter_complex",
+            f"[0][1]acrossfade=d={XF}:c1=tri:c2=tri[a];[a][2]acrossfade=d={XF}:c1=tri:c2=tri,"
+            f"atrim=0:{TOTAL},afade=t=in:d=0.3,afade=t=out:st={TOTAL - 2.5}:d=2.5", out_wav])
+
+
+def sync_source(clip, t):
+    """Source time in `clip` that is playing at reel time t."""
+    k = [c for c, _, _ in BED].index(clip)
+    return BED[k][1] + t - BED_START[k]
 
 
 def main(raw, out):
@@ -111,7 +129,7 @@ def main(raw, out):
     for k, shot in enumerate(SHOTS):
         dur = cuts[k + 1] - cuts[k]
         if shot[1] == S:
-            shot = (shot[0], BED_FROM + cuts[k], shot[2], shot[3], shot[4])
+            shot = (shot[0], sync_source(shot[0], cuts[k]), shot[2], shot[3], shot[4])
         p = os.path.join(tmp, f"seg{k:02d}.mp4")
         hl.render_segment(raw, None, shot, dur, p)
         segs.append(p)
