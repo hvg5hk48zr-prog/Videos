@@ -120,11 +120,21 @@ def end_png(path):
     layer.save(path)
 
 
+# clean-up for a phone recording in a big hall: cut rumble and boom, take down the
+# steady hiss/hum, lift the voices, and even out loud and quiet moments
+CLEAN = ("highpass=f=120,lowpass=f=12000,"
+         "afftdn=nr=10:nf=-30,"
+         "equalizer=f=250:t=q:w=1.2:g=-4,"
+         "equalizer=f=700:t=q:w=1.0:g=-3,"
+         "equalizer=f=3000:t=q:w=1.0:g=4,"
+         "acompressor=threshold=-18dB:ratio=2:attack=20:release=250:makeup=2")
+
+
 def make_bed(raw, out_wav, tmp):
     clip, a, b = BED[0]
     hl.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", str(a), "-to", str(b),
             "-i", f"{raw}/{clip}.MOV", "-vn", "-ac", "2", "-ar", "48000", "-af",
-            f"atrim=0:{TOTAL},afade=t=in:d=0.3,afade=t=out:st={TOTAL - 2.5}:d=2.5", out_wav])
+            f"atrim=0:{TOTAL},{CLEAN},afade=t=in:d=0.3,afade=t=out:st={TOTAL - 2.5}:d=2.5", out_wav])
 
 
 ws.TOTAL = hl.TOTAL = TOTAL
