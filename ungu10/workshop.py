@@ -1,7 +1,7 @@
 """10 Years of Ungu Capoeira School: 90 s reel of the workshop with Prof. Gesito.
 
 Same look as highlights.py: vertical 1080x1920, cuts snapped to the beat of the
-roda's own music (IMG_5587, the workshop roda, then IMG_5697).
+roda's own music (IMG_5587, then IMG_5697); picture only from the workshop clips.
 
     python3 ungu10/workshop.py RAW_DIR PHOTO_DIR OUT.mp4
 
@@ -23,44 +23,47 @@ W, H, FPS = hl.W, hl.H, hl.FPS
 P = "photo:"
 SHOTS = [
     # hook
-    ("IMG_5570", 0.5, 3.0, 0.50, "hook"),
     ("IMG_5524", 21.0, 3.0, 0.50, "hook"),
-    # learn: Prof. Gesito teaching, pairs drilling
-    ("IMG_5579", 6.0, 2.8, 0.50, "LEARN"),
+    ("IMG_5525", 3.0, 3.0, 0.50, "hook"),
+    # learn: Prof. Gesito teaching
+    ("IMG_5552", 0.0, 2.8, 0.45, "LEARN"),
     (P + "45", 0, 2.2, 0.35, "LEARN"),
-    ("IMG_5579", 24.0, 2.8, 0.50, "LEARN"),
-    ("IMG_5525", 6.0, 2.6, 0.50, "LEARN"),
+    ("IMG_5525", 9.0, 2.8, 0.50, "LEARN"),
     (P + "123", 0, 2.2, 0.60, "LEARN"),
-    ("IMG_5579", 39.0, 2.6, 0.50, "LEARN"),
-    ("IMG_5582", 0.0, 2.6, 0.50, "LEARN"),
-    (P + "7", 0, 2.2, 0.45, "LEARN"),
+    ("IMG_5525", 18.0, 2.6, 0.50, "LEARN"),
+    (P + "156", 0, 2.2, 0.45, "LEARN"),
+    ("IMG_5525", 30.0, 2.6, 0.45, "LEARN"),
+    (P + "114", 0, 2.0, 0.50, "LEARN"),
     # train
     ("IMG_5524", 9.0, 2.6, 0.50, "TRAIN"),
+    (P + "12", 0, 2.0, 0.55, "TRAIN"),
     ("IMG_5524", 40.5, 2.6, 0.40, "TRAIN"),
-    (P + "96", 0, 2.0, 0.40, "TRAIN"),
     ("IMG_5552", 9.0, 2.4, 0.50, "TRAIN"),
+    (P + "96", 0, 2.0, 0.40, "TRAIN"),
     ("IMG_5558", 2.0, 2.8, 0.50, "TRAIN"),
     ("IMG_5524", 57.0, 2.4, 0.50, "TRAIN"),
     (P + "107", 0, 2.0, 0.55, "TRAIN"),
+    ("IMG_5525", 42.0, 2.6, 0.50, "TRAIN"),
     ("IMG_5524", 73.0, 2.6, 0.50, "TRAIN"),
-    ("IMG_5570", 24.0, 2.6, 0.50, "TRAIN"),
     (P + "64", 0, 2.0, 0.50, "TRAIN"),
-    ("IMG_5525", 40.0, 2.6, 0.50, "TRAIN"),
-    ("IMG_5524", 78.0, 2.6, 0.50, "TRAIN"),
+    ("IMG_5552", 13.0, 2.4, 0.50, "TRAIN"),
+    ("IMG_5524", 63.0, 2.4, 0.50, "TRAIN"),
     (P + "46", 0, 2.0, 0.65, "TRAIN"),
+    ("IMG_5524", 78.0, 2.6, 0.50, "TRAIN"),
+    (P + "112", 0, 2.0, 0.50, "TRAIN"),
     # play: the workshop roda
-    ("IMG_5587", 3.0, 3.0, 0.55, "PLAY"),
-    ("IMG_5538", 0.0, 2.8, 0.50, "PLAY"),
-    ("IMG_5587", 15.0, 3.0, 0.50, "PLAY"),
+    ("IMG_5538", 0.0, 3.0, 0.50, "PLAY"),
+    (P + "7", 0, 2.0, 0.45, "PLAY"),
+    ("IMG_5562", 0.0, 2.6, 0.50, "PLAY"),
+    ("IMG_5538", 6.0, 2.8, 0.50, "PLAY"),
     (P + "16", 0, 2.0, 0.45, "PLAY"),
-    ("IMG_5538", 9.0, 2.8, 0.50, "PLAY"),
-    ("IMG_5581", 3.0, 2.4, 0.50, "PLAY"),
-    ("IMG_5587", 21.0, 3.0, 0.50, "PLAY"),
-    (P + "98", 0, 2.0, 0.50, "PLAY"),
-    ("IMG_5582", 15.0, 2.6, 0.50, "PLAY"),
-    ("IMG_5587", 27.0, 3.0, 0.50, "PLAY"),
+    ("IMG_5562", 8.0, 2.6, 0.50, "PLAY"),
     (P + "21", 0, 2.0, 0.45, "PLAY"),
-    ("IMG_5587", 36.0, 3.0, 0.50, "PLAY"),
+    ("IMG_5538", 11.0, 3.0, 0.50, "PLAY"),
+    (P + "98", 0, 2.0, 0.50, "PLAY"),
+    ("IMG_5538", 16.0, 3.0, 0.50, "PLAY"),
+    (P + "100", 0, 2.0, 0.45, "PLAY"),
+    (P + "121", 0, 2.0, 0.40, "PLAY"),
     # thank you
     (P + "141", 0, 5.5, 0.50, "end"),
 ]
