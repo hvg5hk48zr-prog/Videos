@@ -2,3 +2,4 @@ reel/build/
 __pycache__/
 adao/raw/
 adao/work/
+adao/out/*.mp4
