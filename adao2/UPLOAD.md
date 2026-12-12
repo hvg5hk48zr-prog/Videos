@@ -25,6 +25,14 @@ In 1789, in Rio de Janeiro, an enslaved man named Adão was sentenced to 500 las
 5:33 De crime a patrimônio: 1890, 2008, 2014
 6:39 Por que o nome dele importa
 
+📚 PARA SABER MAIS / FURTHER READING
+• A Capoeira Escrava (1808–1850), Carlos Eugênio Líbano Soares: https://www.amazon.com.br/dp/8526806866?tag=eduncaju-20
+• O Rio de Janeiro Setecentista, Nireu Cavalcanti (o historiador que encontrou o processo de Adão): https://www.amazon.com.br/dp/B00UU1JN6Q?tag=eduncaju-20
+• Histórias de Conflitos no Rio de Janeiro Colonial, Nireu Cavalcanti: https://www.amazon.com.br/dp/8520011527?tag=eduncaju-20
+• Capoeira: o período da escravidão e marginalidade, 1800–1930, Nestor Capoeira: https://www.amazon.com.br/dp/B00VXC1CZQ?tag=eduncaju-20
+• Capoeira: Os Fundamentos da Malícia, Nestor Capoeira: https://www.amazon.com.br/dp/8501037362?tag=eduncaju-20
+Como Associado da Amazon, ganho com compras qualificadas. / As an Amazon Associate I earn from qualifying purchases.
+
 Fontes / Sources: descoberta de Nireu Cavalcanti (Arquivo Nacional, Tribunal da Relação, códice 24, livro 10), publicada no Jornal do Brasil em 1999; C. E. Líbano Soares; IPHAN; UNESCO.
 
 Música e efeitos: originais, feitos para este vídeo. / Music and sound: original, made for this video.
