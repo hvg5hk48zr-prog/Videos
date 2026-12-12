@@ -1,11 +1,20 @@
-"""Cover/thumbnail for Short 1: python3 cover.py -> out/adao_short1_cover.jpg"""
+"""Shorts covers: python3 cover.py 1|2 -> out/adao_short{N}_cover.jpg"""
 import sys, subprocess
-sys.argv = ['x', '1']
+N = sys.argv[1] if len(sys.argv) > 1 else "1"
+sys.argv = ['x', N]
 import short, edit
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont
 import numpy as np
 
-T = 9.0
+WHITE, YEL, RED = (255, 255, 255), (255, 204, 0), (200, 20, 20)
+CFG = {
+    "1": dict(t=9.0, lines=[("CONDENADO", 150, WHITE), ("POR SER", 110, WHITE), ("CAPOEIRA", 160, YEL)],
+              badge="1789", sub="500 chibatadas", out="out/adao_short1_cover.jpg"),
+    "2": dict(t=342.0, lines=[("A CAPOEIRA", 140, WHITE), ("JÁ FOI", 120, WHITE), ("CRIME", 220, YEL)],
+              badge="1890", sub="Código Penal", out="out/adao_short2_cover.jpg"),
+}[N]
+
+T = CFG["t"]
 g = edit.decode_graph().replace("between(t,", f"between(t+{T:.3f},")
 b = subprocess.run(["ffmpeg","-nostdin","-loglevel","error","-ss",f"{T:.3f}","-i",edit.SRC,
     "-filter_complex",g,"-map","[v]","-frames:v","1","-f","rawvideo","-pix_fmt","rgb24","-"],
@@ -29,18 +38,15 @@ def text(y, s, size, fill, stroke=8):
     d.text(((W-w)/2, y), s, font=f, fill=fill, stroke_width=stroke, stroke_fill=(0,0,0))
     return y + size*1.12
 
-YEL = (255, 204, 0)
 y = 150
-y = text(y, "CONDENADO", 150, (255,255,255))
-y = text(y, "POR SER", 110, (255,255,255))
-y = text(y, "CAPOEIRA", 160, YEL)
+for s, size, col in CFG["lines"]:
+    y = text(y, s, size, col)
 
-# 1789 badge
 f = ImageFont.truetype(BLACK, 110)
-s = "1789"; w = d.textlength(s, font=f)
+s = CFG["badge"]; w = d.textlength(s, font=f)
 bx, by = (W-w)/2 - 40, 1470
-d.rounded_rectangle([bx, by, bx+w+80, by+150], 24, fill=(200, 20, 20))
-d.text((bx+40, by+10), s, font=f, fill=(255,255,255))
-text(1660, "500 chibatadas", 90, (255,255,255), 6)
+d.rounded_rectangle([bx, by, bx+w+80, by+150], 24, fill=RED)
+d.text((bx+40, by+10), s, font=f, fill=WHITE)
+text(1660, CFG["sub"], 90, WHITE, 6)
 
-img.save("out/adao_short1_cover.jpg", quality=92)
+img.save(CFG["out"], quality=92)
