@@ -5,7 +5,8 @@ Arc: cold open (500 lashes ... cleared of the death) -> "it was to punish him"
 1789 as a crime, 219 years later as a treasure" -> end card pointing to the
 full video.
 
-  python3 short.py   -> out/adao_short_pt.mp4
+  python3 short.py 1  -> out/adao_short_pt.mp4    (Adão: condemned for being a capoeira)
+  python3 short.py 2  -> out/adao_short2_pt.mp4   (already feared -> 1890 penal code -> heritage)
 """
 import os, sys, math, subprocess
 import numpy as np
@@ -13,6 +14,7 @@ from PIL import Image, ImageFilter
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
 
+WHICH = sys.argv[1] if len(sys.argv) > 1 else "1"
 sys.argv = sys.argv[:1]
 import edit  # noqa: E402  (shots, faces, grade, label inpainting, stems)
 
@@ -22,7 +24,33 @@ VW, VH = 1080, 1920
 W, OUT = edit.W, edit.OUT
 
 # (source start, source end)
-SEGS = [(0.00, 20.30), (20.40, 28.75), (197.95, 205.95), (380.00, 398.85)]
+CFG = {
+    "1": dict(
+        segs=[(0.00, 20.30), (20.40, 28.75), (197.95, 205.95), (380.00, 398.85)],
+        hook=(r"{\fad(250,250)\c&H00D7FF&\fs50}ADÃO • 1789{\r}\N"
+              r"Condenado por\Nser capoeira"),
+        out="adao_short_pt",
+        # music: (stem, start, end|None=to end, offset, dB, fade in, fade out); times may name a segment: ("seg", i)
+        music=[("drone", 0, ("seg", 3, 0.6), 0, -15, 0.2, 1.2),
+               ("angola", 20.4, ("seg", 3, 0.6), 0, -12, 2.0, 1.0),
+               ("roda", ("seg", 3, 0), None, 20.0, -9, 0.05, 2.5)],
+        sfx=[("boom", 0.0, -6), ("whoosh", ("seg", 1, -0.5), -14), ("hit", ("seg", 2, 0), -10),
+             ("riser", ("seg", 3, -2.4), -15), ("boom", ("seg", 3, 0), -11)],
+    ),
+    "2": dict(
+        segs=[(325.55, 332.85), (333.55, 347.95), (348.65, 366.50), (367.50, 379.70)],
+        hook=(r"{\fad(250,250)\c&H00D7FF&\fs50}CÓDIGO PENAL • 1890{\r}\N"
+              r"A capoeira\Njá foi crime"),
+        out="adao_short2_pt",
+        music=[("drone", 0, ("seg", 2, 0.6), 40.0, -14, 0.2, 1.2),
+               ("angola", 7.0, ("seg", 2, 0.6), 45.0, -13, 2.0, 1.0),
+               ("roda", ("seg", 2, 0), None, 0.0, -9, 0.05, 2.5)],
+        sfx=[("boom", 0.0, -8), ("hit", ("seg", 0, 0.5), -14), ("hit", ("seg", 0, 1.9), -12), ("hit", ("seg", 0, 3.3), -10),
+             ("whoosh", ("seg", 1, -0.5), -14), ("boom", ("seg", 1, 4.3), -9),
+             ("riser", ("seg", 2, -2.4), -15), ("boom", ("seg", 2, 0), -11), ("hit", ("seg", 3, 0.35), -11)],
+    ),
+}[WHICH]
+SEGS = CFG["segs"]
 END = 3.0  # end card
 STARTS = np.cumsum([0] + [b - a for a, b in SEGS]).tolist()
 BODY = STARTS[-1]
@@ -83,11 +111,21 @@ def ass_time(v):
 
 
 def wrap(txt, n=24):
-    if len(txt) <= n:
-        return txt
+    """Split into as few balanced lines as fit n characters each."""
     w = txt.split()
-    best = min(range(1, len(w)), key=lambda i: abs(len(" ".join(w[:i])) - len(" ".join(w[i:]))))
-    return " ".join(w[:best]) + "\\N" + " ".join(w[best:])
+    k = max(1, math.ceil(len(txt) / n))
+    while True:
+        target = len(txt) / k
+        lines, cur = [], ""
+        for x in w:
+            if cur and len(cur) + 1 + len(x) > target + 4 and len(lines) < k - 1:
+                lines.append(cur); cur = x
+            else:
+                cur = f"{cur} {x}".strip()
+        lines.append(cur)
+        if max(map(len, lines)) <= n + 4 or k > 4:
+            return "\\N".join(lines)
+        k += 1
 
 
 def write_ass(path):
@@ -109,8 +147,7 @@ def write_ass(path):
             a2, e2 = max(a, sa), min(e, sb)
             if k == "I" and e2 - a2 > 0.2:
                 rows.append(f"Dialogue: 0,{ass_time(st + a2 - sa)},{ass_time(st + e2 - sa)},Tag,,0,0,0,,ILUSTRAÇÃO")
-    hook = (r"{\fad(250,250)\c&H00D7FF&\fs50}ADÃO • 1789{\r}\N"
-            r"Condenado por\Nser capoeira")
+    hook = CFG["hook"]
     rows.append(f"Dialogue: 2,{ass_time(0)},{ass_time(BODY)},Hook,,0,0,0,,{hook}")
     end = (r"{\fad(300,0)}A história completa\Nestá no canal{\fs110}\N▶{\r}\N"
            r"{\c&H00D7FF&\fs52}Capoeira com Caju")
@@ -173,10 +210,9 @@ def audio(path):
         i0 = int(a * SR)
         bed[i0:i0 + L] += seg[: n - i0] * f[:, None] * edit.db(g)
 
-    d_end = STARTS[3]
-    lay("drone", 0, d_end + 0.6, 0, -15, 0.2, 1.2)
-    lay("angola", 20.4, d_end + 0.6, 0, -12, 2.0, 1.0)
-    lay("roda", d_end, TOTAL, 20.0, -9, 0.05, 2.5)
+    T = lambda x: TOTAL if x is None else (STARTS[x[1]] + x[2] if isinstance(x, tuple) else x)
+    for name, a, e, off, g, fi, fo in CFG["music"]:
+        lay(name, T(a), T(e), off, g, fi, fo)
     bed *= duck[:, None]
     # roda opens up on the end card
     bed *= np.where(t > BODY, edit.db(5 * np.clip((t - BODY) / 0.4, 0, 1)), 1.0)[:, None]
@@ -188,11 +224,8 @@ def audio(path):
         L = min(len(x), n - i0)
         fx[i0:i0 + L] += x[:L]
 
-    sfx("boom", 0.0, -6)
-    sfx("whoosh", STARTS[1] - 0.5, -14)
-    sfx("hit", STARTS[2], -10)
-    sfx("riser", STARTS[3] - 2.4, -15)
-    sfx("boom", STARTS[3], -11)
+    for name, at, g in CFG["sfx"]:
+        sfx(name, T(at), g)
     sfx("hit", BODY, -10)
     out = (v + bed + fx) * np.clip((TOTAL - t) / 1.2, 0, 1)[:, None]
     tmp = path + ".raw.wav"
@@ -250,7 +283,7 @@ def render(out, mixp):
 
 
 if __name__ == "__main__":
-    mixp = os.path.join(W, "short_mix.wav")
+    mixp = os.path.join(W, CFG["out"] + "_mix.wav")
     audio(mixp)
-    render(os.path.join(OUT, "adao_short_pt.mp4"), mixp)
+    render(os.path.join(OUT, CFG["out"] + ".mp4"), mixp)
     print("done", TOTAL)
