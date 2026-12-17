@@ -100,7 +100,7 @@ Em 29 de setembro de 1824, Francisco "de Nação Congo" e mais três homens escr
 
 📚 Livros
 • A Capoeira Escrava (1808–1850), Carlos Eugênio Líbano Soares: https://www.amazon.com.br/dp/8526806866?tag=eduncaju-20
-• Francisco Congo: as desventuras de um africano escravizado no Rio de Janeiro, Rossana Agostinho Nunes (Paco Editorial): https://www.amazon.com.br/dp/8546214638?tag=eduncaju-20 *[conferir se o link abre o livro antes de publicar]*
+• Francisco Congo: as desventuras de um africano escravizado no Rio de Janeiro, Rossana Agostinho Nunes (Paco Editorial): https://www.amazon.com.br/s?k=Francisco+Congo+Rossana+Agostinho+Nunes&tag=eduncaju-20 *[link de busca; trocar pelo link da página do livro quando tiver]*
 
 #capoeira #historiadacapoeira #arquivonacional #capoeiracomcaju
 
