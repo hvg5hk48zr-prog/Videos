@@ -316,7 +316,7 @@ LINEFIX = [("foi que ganhou um Rezende de escreve", "foi quem ganhou. Rezende es
            ("que mais três", "e mais três"), ("Você achar junto", "Por se achar junto"),
            ("sinal de algum", "sinal algum"), ("navio em prisão", "navio-prisão"),
            ("navio prisão", "navio-prisão"), ("que a maior vigilância", "aqui a maior vigilância"),
-           ("438, prisões", "438 prisões"), ("dar com a cabeça no peito do adversário. que deseja", "dar com a cabeça no peito do adversário que deseja")]
+           ("438, prisões", "438 prisões"), ("e sanguentando-as.", "ensanguentando-a."), ("e sanguentando-as", "ensanguentando-a"), ("Pensamos nisso", "Pensa nisso"), ("aconteceu uma frase", "aparece uma frase"), ("degenere e em briga", "degenere em briga"), ("dar com a cabeça no peito do adversário. que deseja", "dar com a cabeça no peito do adversário que deseja")]
 
 
 def fixline(s):
@@ -451,7 +451,8 @@ def final(t0=None, t1=None, out=None):
               f"[{last}][o{i}]overlay=enable='between(t,{a:.3f},{e:.3f})':eof_action=pass[b{i + 1}];")
         last = f"b{i + 1}"
     total = DUR + 4.0
-    g += (f"[{last}]subtitles={os.path.join(W, 'pt.ass')},vignette=angle=PI/6,"
+    subs = "" if os.environ.get("NOSUBS") else f"subtitles={os.path.join(W, 'pt.ass')},"
+    g += (f"[{last}]{subs}vignette=angle=PI/6,"
           f"fade=in:st=0:d=0.5,fade=out:st={total - 2.5:.2f}:d=2.5[v]")
     cmd = ["ffmpeg", "-nostdin", "-v", "error", "-stats", "-y"] + inputs + [
         "-filter_complex", g, "-map", "[v]", "-map", f"{len(ev) + 1}:a"]
