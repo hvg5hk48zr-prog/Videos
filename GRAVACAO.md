@@ -34,6 +34,14 @@ Com dois documentos não dá para dizer quando exatamente o sentido mudou. Mas o
 
 Antes da história, vale entender o Rio de 1824. A Independência tinha dois anos. A cidade tinha mais ou menos cento e doze mil habitantes, e cerca de cinquenta e cinco mil eram pessoas escravizadas, a maioria nascida na África. Muitos eram escravos de ganho, que trabalhavam na rua: carregavam peso, vendiam, faziam serviço de obra, de porto, de tudo. A rua era lugar de trabalho forçado, mas também era o lugar onde essas pessoas se encontravam, conversavam, se divertiam. E era ali, na esquina e na frente da taberna, que acontecia a capoeira.
 
+Mas como era esse jogo? Tem um jeito de ver. Um pintor alemão chamado Johann Moritz Rugendas esteve no Rio de Janeiro exatamente nessa época, de 1822 a 1825. Ele fez esta imagem: "Jogar capoeira". Repara. Uma roda de gente negra, dois homens jogando no meio, alguém batendo tambor, gente batendo palma, e mulheres na roda. Uma delas com um cesto de abacaxi na cabeça e cachimbo na boca, outra servindo comida. Isso é coisa que os documentos da polícia nunca mostram.
+
+Agora escuta o texto que acompanha essa imagem no livro, publicado em 1835: "Os negros têm ainda um outro folguedo guerreiro muito mais violento, a capoeira: dois campeões se precipitam um sobre o outro procurando dar com a cabeça no peito do adversário que desejam derrubar. Evita-se o ataque com saltos de lado e paradas igualmente hábeis; mas lançando-se um contra o outro, mais ou menos como bodes, acontece-lhes chocarem-se fortemente cabeça contra cabeça, o que faz com que a brincadeira não raro degenere em briga e que as facas entrem em jogo ensanguentando-a."
+
+Cabeçada, salto de lado, esquiva. Para quem joga capoeira hoje, isso é muito familiar. Mas repara também na diferença: o texto fala de violência, de faca, de sangue; a imagem mostra uma roda, festa, comunidade. E as duas coisas eram verdade. A capoeira juntava gente de várias nações africanas, criava laço e proteção, e também podia virar briga.
+
+É muito provável que tenha sido uma roda assim que a patrulha encontrou naquela esquina da rua do Sabão, numa quarta-feira à tarde.
+
 A polícia via isso como problema. Em dezembro de 1823, menos de um ano antes da prisão de Francisco, o Intendente Geral de Polícia da Corte, Estevão Ribeiro de Rezende, escreveu uma carta para o brigadeiro Miguel Nunes Vidigal, o comandante da Guarda Real de Polícia. Vidigal era famoso: perseguia capoeira, batuque e qualquer ajuntamento de negros na cidade. Ele virou até personagem do livro *Memórias de um Sargento de Milícias*.
 
 Nessa carta, Rezende reclama que é nos domingos e dias santos que "se ajunta esta canalha", palavra dele, e pede que os capoeiras sejam presos e castigados "muito prontamente e publicamente". Ele não queria só dispersar a roda, queria prender e castigar na frente de todo mundo.

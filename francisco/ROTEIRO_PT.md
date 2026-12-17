@@ -38,6 +38,14 @@ Com dois documentos não dá para dizer quando exatamente o sentido mudou. Mas o
 
 Antes da história, vale entender o Rio de 1824. A Independência tinha dois anos. A cidade tinha mais ou menos cento e doze mil habitantes, e cerca de cinquenta e cinco mil eram pessoas escravizadas, a maioria nascida na África. Muitos eram escravos de ganho, que trabalhavam na rua: carregavam peso, vendiam, faziam serviço de obra, de porto, de tudo. A rua era lugar de trabalho forçado, mas também era o lugar onde essas pessoas se encontravam, conversavam, se divertiam. E era ali, na esquina e na frente da taberna, que acontecia a capoeira.
 
+Mas como era esse jogo? Tem um jeito de ver. Um pintor alemão chamado Johann Moritz Rugendas esteve no Rio de Janeiro exatamente nessa época, de 1822 a 1825. Ele fez esta imagem: "Jogar capoeira". Repara. Uma roda de gente negra, dois homens jogando no meio, alguém batendo tambor, gente batendo palma, e mulheres na roda. Uma delas com um cesto de abacaxi na cabeça e cachimbo na boca, outra servindo comida. Isso é coisa que os documentos da polícia nunca mostram.
+
+Agora escuta o texto que acompanha essa imagem no livro, publicado em 1835: "Os negros têm ainda um outro folguedo guerreiro muito mais violento, a capoeira: dois campeões se precipitam um sobre o outro procurando dar com a cabeça no peito do adversário que desejam derrubar. Evita-se o ataque com saltos de lado e paradas igualmente hábeis; mas lançando-se um contra o outro, mais ou menos como bodes, acontece-lhes chocarem-se fortemente cabeça contra cabeça, o que faz com que a brincadeira não raro degenere em briga e que as facas entrem em jogo ensanguentando-a."
+
+Cabeçada, salto de lado, esquiva. Para quem joga capoeira hoje, isso é muito familiar. Mas repara também na diferença: o texto fala de violência, de faca, de sangue; a imagem mostra uma roda, festa, comunidade. E as duas coisas eram verdade. A capoeira juntava gente de várias nações africanas, criava laço e proteção, e também podia virar briga.
+
+É muito provável que tenha sido uma roda assim que a patrulha encontrou naquela esquina da rua do Sabão, numa quarta-feira à tarde.
+
 A polícia via isso como problema. Em dezembro de 1823, menos de um ano antes da prisão de Francisco, o Intendente Geral de Polícia da Corte, Estevão Ribeiro de Rezende, escreveu uma carta para o brigadeiro Miguel Nunes Vidigal, o comandante da Guarda Real de Polícia. Vidigal era famoso: perseguia capoeira, batuque e qualquer ajuntamento de negros na cidade. Ele virou até personagem do livro *Memórias de um Sargento de Milícias*.
 
 Nessa carta, Rezende reclama que é nos domingos e dias santos que "se ajunta esta canalha", palavra dele, e pede que os capoeiras sejam presos e castigados "muito prontamente e publicamente". Ele não queria só dispersar a roda, queria prender e castigar na frente de todo mundo.
@@ -93,7 +101,7 @@ Me conta aqui nos comentários: você já sabia que existia documento de alguém
 1. Abertura: zoom lento no manuscrito do parecer, até a frase "jogando Capoeira". Som de rua ou mar baixo.
 2. Mapa de 1865 com a esquina da rua do Sabão com a rua da Vala marcada.
 3. Corte rápido para a thumb e o vídeo do Adão (1789), com o card "assista" no YouTube.
-4. Gravuras de época da rua do Rio (Debret ou Rugendas, domínio público), sem dizer que mostram Francisco.
+4. A litografia de Rugendas, "Jogar capoeira" (1835): zoom na roda, nos dois jogadores, no tambor e nas mulheres (a do cesto de abacaxi, a que serve comida). Durante a leitura do texto, as palavras "cabeça", "saltos de lado", "facas" aparecem na tela.
 5. O requerimento de Domingos José Fontes na tela, com a legenda do trecho lido (texto em marca-texto).
 6. O parecer de Rezende, destacando "29", "cinco horas da tarde", "Presiganga", "três meses", "para exemplo". Na frase "para exemplo", pare tudo: silêncio, zoom, texto grande na tela.
 7. Tela dividida: "DIA 28" do dono e "DIA 29" da polícia.
@@ -108,10 +116,11 @@ Em 29 de setembro de 1824, Francisco "de Nação Congo" e mais três homens escr
 ▶ Assista também: Adão, 1789: https://youtu.be/_TXl6JfnDNs
 
 📜 Fontes
-• Arquivo Nacional, "A Capoeira Escrava nos documentos do Arquivo Nacional" (site Brasil Oitocentista): https://www.gov.br/arquivonacional/pt-br/sites_eventos/sites-tematicos-1/brasil-oitocentista/temas-oitocentistas/a-capoeira-escrava-nos-documentos-do-arquivo-nacional
+• Gabriel Schulz (doutorando em História, UFF), "A Capoeira Escrava nos documentos do Arquivo Nacional", site Brasil Oitocentista do Arquivo Nacional: https://www.gov.br/arquivonacional/pt-br/sites_eventos/sites-tematicos-1/brasil-oitocentista/temas-oitocentistas/a-capoeira-escrava-nos-documentos-do-arquivo-nacional
 • Requerimento de Domingos José Fontes e parecer do Intendente Estevão Ribeiro de Rezende, 1824: BR_RJANRIO_AM_IJ6_0163
 • Ofício de Rezende a Miguel Nunes Vidigal, 9/12/1823: BR_RJANRIO_0E_COD_0327 v.1
 • Ofício de Eusébio de Queirós, chefe de polícia, ao ministro da Justiça, 26/6/1833: BR_RJANRIO_AM_IJ6_0166
+• Rugendas, "Jogar capoeira ou danse de la guerre", em Voyage pittoresque dans le Brésil (Paris: Engelmann, 1835), p. 26. Acervo do Arquivo Nacional.
 • Códice 403 (registro de prisões): BR_RJANRIO_0E_COD_0403 v.1. Contagem de 438 prisões: Leila M. Algranti (1983, p. 258), citada pelo Arquivo Nacional.
 
 📚 Livros
@@ -173,6 +182,7 @@ Você já tinha visto um documento desses? 👇
 - "para exemplo delle, e dos mais escravos" está na 1ª página do parecer (a imagem que temos). A continuação ("e conseguir o sossego da cidade...") está na página seguinte, que o Arquivo Nacional transcreve mas não mostra; na tela, mostre a 1ª parte no manuscrito e a 2ª como texto, com crédito ao AN. O AN escreve "andado"; usei "anda", que deve ser a leitura correta, mas confira se conseguir a página.
 - "Uma espécie de praga" é interpretação do texto do Arquivo Nacional, não palavra de Eusébio. As palavras dele são "infestam" e "funestas consequências"; no roteiro, "como se fossem uma praga" é dito como leitura sua.
 - "As prisões estavam fazendo o número de capoeiras diminuir" está na continuação do parecer, que só conhecemos pela descrição do Arquivo Nacional.
+- Rugendas: o texto do livro foi redigido com Aimé Huber, então pode não ser palavra do próprio Rugendas. Por isso o roteiro diz "o texto que acompanha essa imagem". A imagem não mostra Francisco; o roteiro diz "muito provável que tenha sido uma roda assim".
 - Não use "200 chibatadas" (só aparece em revista, não nos documentos).
 - Não diga que esse é "o primeiro registro" de alguém jogando capoeira; não foi verificado.
 - 29/09/1824 foi uma quarta-feira, dia de São Miguel. Não afirmei que era folga.
