@@ -129,16 +129,21 @@ Em 29 de setembro de 1824, Francisco "de Nação Congo" e mais três homens escr
 
 #capoeira #historiadacapoeira #arquivonacional #capoeiracomcaju
 
-## Capítulos (estimados, ajustar depois da edição)
+## Capítulos (corte final v2, 15:57)
 
-0:00 Preso por jogar capoeira
-0:40 De Adão (1789) a Francisco (1824)
-1:30 O Rio de 1824
-2:30 A carta de 1823 contra os capoeiras
-3:15 O pedido do dono
-4:30 A resposta da polícia
-5:45 438 prisões
-6:45 O que esse documento ensina
+0:00 Preso por jogar capoeira em 1824
+0:50 De Adão (1789) a Francisco (1824)
+1:35 O Rio de Janeiro de 1824
+2:25 A capoeira que Rugendas viu
+4:37 Rezende, Vidigal e a carta de 1823
+5:40 O pedido do dono ao imperador
+7:33 A resposta da polícia
+8:17 Presiganga, o navio-prisão
+9:06 "Para exemplo": o pedido negado
+10:46 438 prisões por capoeira
+12:28 Funcionou? A carta de Eusébio de Queirós (1833)
+14:09 O que esses documentos ensinam
+15:12 Para ler mais
 
 ---
 
