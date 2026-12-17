@@ -12,13 +12,15 @@ Fonte principal: Arquivo Nacional, BR_RJANRIO_AM_IJ6_0163. As imagens e as notas
 Alternativas:
 1. Preso por jogar capoeira: a história de Francisco Congo (1824)
 2. O dono pediu, o imperador ouviu, a polícia negou: Francisco Congo, 1824
-3. Depois de Adão: o primeiro registro de alguém "jogando capoeira"? *(usar só como pergunta, não é comprovado)*
+3. Preso "para exemplo": o capoeira que a polícia usou para assustar o Rio (1824)
+4. Depois de Adão: o primeiro registro de alguém "jogando capoeira"? *(usar só como pergunta, não é comprovado)*
 
 ## Thumbnail
 
 - À esquerda: você, sério, segurando ou apontando para o documento.
 - À direita: o recorte do manuscrito com a frase **"jogando Capoeira"** circulada em vermelho.
 - Texto: **PRESO POR JOGAR** e um selo **1824**.
+- Alternativa forte: **"PARA EXEMPLO"** entre aspas, em letra de máquina, sobre o manuscrito.
 - Fundo sépia, no mesmo estilo das thumbs do Adão e das Evas, para formar uma série.
 - O rosto entra da gravação real, sem retoque.
 
@@ -56,7 +58,9 @@ A Presiganga era um navio-prisão ancorado na Baía de Guanabara. Os presos de l
 
 Repara que as duas versões não batem. O dono diz que foi dia 28, a polícia diz dia 29. O dono diz que Francisco só estava junto, a polícia diz flagrante. Eu não consigo te dizer quem estava certo. Mas dá para ver o que cada um queria: o dono queria o escravo de volta, a polícia queria punir.
 
-E foi a polícia que ganhou. Rezende escreve que o escravo do suplicante deve sofrer a pena dos três meses de prisão "para exemplo dele e dos mais escravos". Segundo o Arquivo Nacional, a resposta ainda fala em conseguir "o sossego da cidade, que há muito tempo anda incomodada com os referidos capoeiras". O pedido foi negado.
+E foi a polícia que ganhou. Rezende escreve que o escravo do suplicante deve sofrer a pena dos três meses de prisão "para exemplo dele e dos mais escravos". E continua: a prisão serviria para "conseguir o sossego da cidade, que há muito tempo anda incomodada com os referidos capoeiras". O pedido foi negado.
+
+Para essa frase. Ela é a mais importante de todo o documento. O intendente não está dizendo que Francisco fez algo grave. Ele está dizendo que Francisco vai ser punido para que os outros vejam. O corpo de um homem escravizado vira um recado para a cidade inteira. E quem incomodava "a cidade" não era o Francisco sozinho, eram "os referidos capoeiras", todos eles. Francisco pagou pelos outros. Isso não é justiça, é intimidação, e está assinado pela própria polícia.
 
 Pensa nisso. Um homem que o próprio dono descreve como doente, preso por estar numa roda de capoeira, ou do lado de uma, passa três meses num navio-prisão fazendo trabalho pesado. E a razão está escrita: para servir de exemplo. O Arquivo Nacional diz ainda que ele foi açoitado. Tem revista falando em duzentas chibatadas, mas esse número eu não encontrei nos documentos, então não vou afirmar.
 
@@ -81,7 +85,7 @@ Me conta aqui nos comentários: você já sabia que existia documento de alguém
 3. Corte rápido para a thumb e o vídeo do Adão (1789), com o card "assista" no YouTube.
 4. Gravuras de época da rua do Rio (Debret ou Rugendas, domínio público), sem dizer que mostram Francisco.
 5. O requerimento de Domingos José Fontes na tela, com a legenda do trecho lido (texto em marca-texto).
-6. O parecer de Rezende, destacando "29", "cinco horas da tarde", "Presiganga", "três meses", "para exemplo".
+6. O parecer de Rezende, destacando "29", "cinco horas da tarde", "Presiganga", "três meses", "para exemplo". Na frase "para exemplo", pare tudo: silêncio, zoom, texto grande na tela.
 7. Tela dividida: "DIA 28" do dono e "DIA 29" da polícia.
 8. Número na tela: "438 prisões por capoeira (1810–1821)", com o crédito "Algranti, via Arquivo Nacional".
 9. Final: você na roda ou com o berimbau, olhando para a câmera.
@@ -129,7 +133,9 @@ Rio de Janeiro, 29 de setembro de 1824, cinco horas da tarde. A polícia prende 
 
 Um deles se chamava Francisco, de nação Congo. O dono dele escreveu ao imperador pedindo a soltura: disse que Francisco era doente e que só estava junto, sem arma nenhuma.
 
-A polícia negou. Três meses de trabalho forçado num navio-prisão, a Presiganga. E o motivo está escrito: "para exemplo dele e dos mais escravos".
+A polícia negou. Três meses de trabalho forçado num navio-prisão, a Presiganga. E o motivo está escrito: "para exemplo dele e dos mais escravos, e conseguir o sossego da cidade, que há muito tempo anda incomodada com os referidos capoeiras".
+
+Francisco não foi punido pelo que fez. Foi punido para que os outros tivessem medo.
 
 Em 1789, o Adão foi condenado por *ser* capoeira. Em 1824, Francisco foi preso por *jogar* capoeira.
 
@@ -152,6 +158,7 @@ Você já tinha visto um documento desses? 👇
 - O dono diz dia 28 e a polícia diz dia 29. Use 29, a data do documento da polícia e do Arquivo Nacional.
 - O Arquivo Nacional data o parecer de 6/12/1824, mas o texto do parecer diz "29 do mês passado", o que indicaria outubro. Por isso o roteiro não dá a data da resposta.
 - A sinopse do livro da Rossana Nunes fala de um Francisco Congo preso em março de 1818, numa situação "inventada pelos soldados". Pode ser outra prisão do mesmo homem ou outra pessoa. Não diga que o livro conta a prisão de 1824 até alguém conferir.
+- "para exemplo delle, e dos mais escravos" está na 1ª página do parecer (a imagem que temos). A continuação ("e conseguir o sossego da cidade...") está na página seguinte, que o Arquivo Nacional transcreve mas não mostra; na tela, mostre a 1ª parte no manuscrito e a 2ª como texto, com crédito ao AN. O AN escreve "andado"; usei "anda", que deve ser a leitura correta, mas confira se conseguir a página.
 - Não use "200 chibatadas" (só aparece em revista, não nos documentos).
 - Não diga que esse é "o primeiro registro" de alguém jogando capoeira; não foi verificado.
 - 29/09/1824 foi uma quarta-feira, dia de São Miguel. Não afirmei que era folga.
