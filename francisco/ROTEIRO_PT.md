@@ -68,7 +68,7 @@ Então, o que a gente aprende com esse documento? Primeiro, que em 1824 "jogar c
 
 Hoje, quando a gente forma a roda, toca o berimbau e entra para jogar, a gente faz exatamente aquilo que levou Francisco para a Presiganga. A diferença é que hoje ninguém vai preso por isso. E isso custou caro para muita gente.
 
-Se você quiser ler mais, a história de Francisco virou livro: *Francisco Congo: as desventuras de um africano escravizado no Rio de Janeiro*, da historiadora Rossana Agostinho Nunes. E a referência dos documentos está na descrição, para quem quiser ver no Arquivo Nacional.
+Se você quiser ler mais, a historiadora Rossana Agostinho Nunes escreveu um livro chamado *Francisco Congo: as desventuras de um africano escravizado no Rio de Janeiro*. E a referência dos documentos está na descrição, para quem quiser ver no Arquivo Nacional.
 
 Me conta aqui nos comentários: você já sabia que existia documento de alguém preso por jogar capoeira? E se você conhece outra história assim, manda que eu vou atrás. Se inscreve no canal para o próximo capítulo, porque essa série sobre a capoeira nos arquivos está só começando. Axé.
 
@@ -100,7 +100,7 @@ Em 29 de setembro de 1824, Francisco "de Nação Congo" e mais três homens escr
 
 📚 Livros
 • A Capoeira Escrava (1808–1850), Carlos Eugênio Líbano Soares: https://www.amazon.com.br/dp/8526806866?tag=eduncaju-20
-• Francisco Congo: as desventuras de um africano escravizado no Rio de Janeiro, Rossana Agostinho Nunes (Paco Editorial). *[link de afiliado a confirmar]*
+• Francisco Congo: as desventuras de um africano escravizado no Rio de Janeiro, Rossana Agostinho Nunes (Paco Editorial): https://www.amazon.com.br/dp/8546214638?tag=eduncaju-20 *[conferir se o link abre o livro antes de publicar]*
 
 #capoeira #historiadacapoeira #arquivonacional #capoeiracomcaju
 
@@ -151,6 +151,7 @@ Você já tinha visto um documento desses? 👇
 
 - O dono diz dia 28 e a polícia diz dia 29. Use 29, a data do documento da polícia e do Arquivo Nacional.
 - O Arquivo Nacional data o parecer de 6/12/1824, mas o texto do parecer diz "29 do mês passado", o que indicaria outubro. Por isso o roteiro não dá a data da resposta.
+- A sinopse do livro da Rossana Nunes fala de um Francisco Congo preso em março de 1818, numa situação "inventada pelos soldados". Pode ser outra prisão do mesmo homem ou outra pessoa. Não diga que o livro conta a prisão de 1824 até alguém conferir.
 - Não use "200 chibatadas" (só aparece em revista, não nos documentos).
 - Não diga que esse é "o primeiro registro" de alguém jogando capoeira; não foi verificado.
 - 29/09/1824 foi uma quarta-feira, dia de São Miguel. Não afirmei que era folga.
