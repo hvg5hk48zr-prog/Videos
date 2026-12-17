@@ -111,7 +111,7 @@ O nome dele era Miguel Nunes Vidigal. Desde pelo menos a década de 1770 ele est
 
 Essa carta é de 9 de dezembro de 1823, e está endereçada a ele. O intendente reclama que é nos domingos e dias santos que "se ajunta esta canalha". E manda: é preciso "persegui-los, dispersá-los e prendê-los para pronto castigo".
 
-Nove meses depois, a patrulha dele prendeu Francisco Congo por jogar capoeira. Essa história está no vídeo completo no meu canal.
+Nove meses depois, uma patrulha da Guarda da Polícia prendeu Francisco Congo por jogar capoeira. Essa história está no vídeo completo no meu canal.
 
 Vidigal virou personagem de romance, *Memórias de um Sargento de Milícias*. E o Morro do Vidigal, no Rio, leva o nome dele até hoje.
 
@@ -124,7 +124,7 @@ Fonte: Arquivo Nacional, BR_RJANRIO_0E_COD_0327 v.1.
 #capoeira #historiadacapoeira #vidigal #riodejaneiro #capoeiracomcaju
 
 **Cuidados para este Reel**
-- "Nove meses depois, a patrulha dele": a Guarda da Polícia que prendeu Francisco era a corporação que Vidigal comandava. Se quiser ser 100% preciso, fale "a Guarda da Polícia".
+- Não afirmei que Vidigal ainda comandava a Guarda em setembro de 1824 nem que ele prendeu Francisco: não confirmei.
 - Não usei datas de nascimento e morte nem patentes exatas além de major e comandante: não confirmei em fonte boa.
 - Conta-se que Vidigal também sabia jogar capoeira, mas não achei fonte firme. Se quiser usar, fale "conta-se que…".
 - O morro leva o nome dele, mas não afirmei como ele ganhou as terras (há relatos de doação de monges beneditinos, não confirmados).
