@@ -21,10 +21,10 @@ os.makedirs(OUT, exist_ok=True)
 # ------------------------------------------------------------------ EDL (take, start, end) in source seconds
 EDL = [
     ("t1748", 1.0, 13.4), ("t1748", 14.0, 28.8), ("t1748", 29.0, 50.5), ("t1748", 63.0, 70.3),
-    ("t1748", 88.8, 105.6), ("t1748", 113.8, 140.4),
+    ("t1748", 88.8, 105.6), ("t1748", 112.4, 140.4),
     ("t1750", 2.0, 6.6), ("t1750", 20.1, 67.7), ("t1750", 77.5, 124.8), ("t1750", 137.2, 162.1),
     ("t1750", 168.7, 175.6), ("t1750", 179.3, 202.8), ("t1750", 206.3, 242.2), ("t1750", 253.7, 262.3),
-    ("t1750", 271.8, 293.2), ("t1750", 296.5, 299.75), ("t1750", 300.8, 347.9), ("t1750", 355.9, 365.0),
+    ("t1750", 271.8, 292.6), ("t1750", 295.6, 299.75), ("t1750", 300.8, 347.9), ("t1750", 355.9, 365.0),
     ("t1750", 372.2, 373.45),
     ("t1757", 0.9, 8.8), ("t1757", 15.7, 89.6), ("t1757", 92.0, 126.5), ("t1757", 131.6, 144.2),
     ("t1757", 151.1, 208.9), ("t1757", 216.4, 245.3), ("t1757", 250.8, 260.4),
@@ -34,8 +34,9 @@ EDL = [
     ("t1802", 366.8, 373.2), ("t1802", 374.8, 386.7),
     ("t1808", 7.7, 60.6), ("t1808", 66.5, 69.2), ("t1808", 71.1, 73.3), ("t1808", 74.0, 141.8),
 ]
-GAP = 0.75      # longer silences between words get cut
+GAP = 1.1       # only pauses longer than this get cut
 PRE, POST = 0.12, 0.28
+QUIET = -45     # dB: below this the room is silent (noise floor is about -58, speech about -30)
 
 FIX = {"Rougendas": "Rugendas", "Jorham": "Johann", "aniversário": "adversário", "bodys": "bodes",
        "folgueiro": "folguedo", "teste": "texto", "escuto": "escuta", "diginere": "degenere",
@@ -52,20 +53,72 @@ FIX = {"Rougendas": "Rugendas", "Jorham": "Johann", "aniversário": "adversário
 
 def words(take):
     d = json.load(open(os.path.join(W, take + ".json")))
-    return [(a, b, t.strip()) for s in d for a, b, t in s["w"]]
+    ws = [(a, b, t.strip()) for s in d for a, b, t in s["w"]]
+    if take in PATCH:
+        lo, hi, new = PATCH[take]
+        ws = sorted([w for w in ws if not lo <= w[0] < hi] + new)
+    return ws
+
+
+# whisper hallucinated a phrase here; words below come from re-transcribing 111.5-119 s on its own
+PATCH = {"t1748": (112.4, 114.05, [(112.54, 113.2, "Agora,"), (113.44, 113.58, "nessa"), (113.58, 113.92, "história"),
+                                  (113.92, 114.04, "do")])}
+
+
+_ENV = {}
+
+
+def env(take):
+    if take not in _ENV:
+        sr, a = wavfile.read(os.path.join(W, take + ".wav"))
+        a = a.astype(np.float32) / 32768
+        hop = sr // 100
+        f = a[: len(a) // hop * hop].reshape(-1, hop)
+        _ENV[take] = 20 * np.log10(np.sqrt((f ** 2).mean(1)) + 1e-6)
+    return _ENV[take]
+
+
+def snap_start(take, t, lo):
+    """Latest silent 10 ms frame before t (not before lo), so the cut never clips a word's attack."""
+    e = env(take)
+    i = int(t * 100)
+    j = i
+    while j > int(lo * 100) and j > 0:
+        if e[j] < QUIET and e[max(j - 3, 0):j + 1].max() < QUIET:
+            return j / 100 - 0.04
+        j -= 1
+    return lo
+
+
+def snap_end(take, t, hi):
+    """First run of 80 ms silence after t (not past hi), so the word's tail rings out."""
+    e = env(take)
+    j = int(t * 100)
+    while j < int(hi * 100) and j < len(e) - 8:
+        if e[j:j + 8].max() < QUIET:
+            return j / 100 + 0.08
+        j += 1
+    return hi
 
 
 def clips():
     out = []
     for take, a, e in EDL:
-        ws = [w for w in words(take) if w[0] >= a - 0.05 and w[1] <= e + 0.05]
+        allw = words(take)
+        ws = [w for w in allw if w[0] >= a - 0.05 and w[1] <= e + 0.05]
         if not ws:
             continue
         grp = [[ws[0]]]
         for w in ws[1:]:
             (grp.append([w]) if w[0] - grp[-1][-1][1] > GAP else grp[-1].append(w))
         for g in grp:
-            out.append((take, max(a, g[0][0] - PRE), min(e, g[-1][1] + POST), g))
+            prev_end = max([w[1] for w in allw if w[1] <= g[0][0] - 0.01] + [0.0])
+            next_start = min([w[0] for w in allw if w[0] >= g[-1][1] + 0.01] + [g[-1][1] + 1.0])
+            s = snap_start(take, g[0][0], max(prev_end + 0.05, g[0][0] - 0.6))
+            f = snap_end(take, g[-1][1], min(next_start - 0.05, g[-1][1] + 0.8))
+            s = round(max(s, 0.0) * FPS) / FPS          # frame-exact: picture and sound always the same length
+            f = s + max(1, round((f - s) * FPS)) / FPS
+            out.append((take, s, f, g))
     return out
 
 
@@ -103,26 +156,40 @@ def find(phrase, after=0.0):
 
 # ------------------------------------------------------------------ 1. talking head
 ZOOM = (0.5, 0.47)   # punch-in centre (fraction of frame)
+# mic was close: cut rumble and the 150-250 Hz proximity boom, tame pops, add presence
+VOICE = ("highpass=f=85,equalizer=f=200:t=q:w=1:g=-4.5,equalizer=f=120:t=q:w=1:g=-2,"
+         "equalizer=f=3800:t=q:w=1.5:g=3,deesser=i=0.4,"
+         "acompressor=threshold=-24dB:ratio=2.5:attack=8:release=150:makeup=2")
 
 
 def head():
     d = os.path.join(W, "clips"); os.makedirs(d, exist_ok=True)
-    lst = []
+    lst, jobs = [], []
     for i, (take, a, b, g) in enumerate(CLIPS):
         z = 1.0 if i % 2 == 0 else 1.12
         cw, ch = int(OW / z) // 2 * 2, int(OH / z) // 2 * 2
         cx, cy = int(OW * ZOOM[0] - cw / 2), int(OH * ZOOM[1] - ch / 2)
         cx, cy = max(0, min(OW - cw, cx)), max(0, min(OH - ch, cy))
         p = os.path.join(d, f"c{i:03d}.mp4")
+        lst.append(f"file '{p}'")
         if not os.path.exists(p):
-            subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{a:.3f}", "-i", os.path.join(RAW, take + ".mp4"),
-                            "-t", f"{b - a:.3f}", "-vf",
+            jobs.append((p, take, a, b, cw, ch, cx, cy))
+    def run(j):
+        p, take, a, b, cw, ch, cx, cy = j
+        if True:
+            nf = round((b - a) * FPS)
+            subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{a:.4f}", "-i", os.path.join(RAW, take + ".mp4"),
+                            "-frames:v", str(nf), "-vf",
                             f"crop={cw}:{ch}:{cx}:{cy},scale={OW}:{OH}:flags=lanczos,eq=contrast=1.04:saturation=1.06,"
                             "colorbalance=rs=0.02:bs=-0.02,fps=30",
-                            "-af", f"aresample={SR},afade=t=in:d=0.02,afade=t=out:st={max(0, b - a - 0.03):.3f}:d=0.03",
-                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p",
-                            "-c:a", "pcm_s16le", "-ar", str(SR), "-ac", "2", p], check=True)
-        lst.append(f"file '{p}'")
+                            "-af", f"aresample={SR},asetpts=N/SR/TB,{VOICE},apad,atrim=end_sample={nf * SR // FPS},"
+                                   f"afade=t=in:d=0.02,afade=t=out:st={max(0, nf / FPS - 0.03):.4f}:d=0.03",
+                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-threads", "2", "-pix_fmt", "yuv420p",
+                            "-c:a", "pcm_s16le", "-ar", str(SR), "-ac", "2", p + ".tmp.mp4"], check=True)
+            os.rename(p + ".tmp.mp4", p)
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(os.cpu_count() or 4) as ex:
+        list(ex.map(run, jobs))
     open(os.path.join(W, "clips.txt"), "w").write("\n".join(lst))
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", os.path.join(W, "clips.txt"),
                     "-c:v", "copy", "-an", os.path.join(W, "head.mp4")], check=True)
@@ -249,7 +316,7 @@ LINEFIX = [("foi que ganhou um Rezende de escreve", "foi quem ganhou. Rezende es
            ("que mais três", "e mais três"), ("Você achar junto", "Por se achar junto"),
            ("sinal de algum", "sinal algum"), ("navio em prisão", "navio-prisão"),
            ("navio prisão", "navio-prisão"), ("que a maior vigilância", "aqui a maior vigilância"),
-           ("dar com a cabeça no peito do adversário. que deseja", "dar com a cabeça no peito do adversário que deseja")]
+           ("438, prisões", "438 prisões"), ("dar com a cabeça no peito do adversário. que deseja", "dar com a cabeça no peito do adversário que deseja")]
 
 
 def fixline(s):
@@ -350,7 +417,7 @@ def audio():
         seg = np.concatenate([x[o:]] + [x] * 6)[:L].copy()
         t = np.arange(L) / SR
         f = np.minimum(np.clip(t / fi, 0, 1), np.clip((e - a - t) / fo, 0, 1))
-        seg *= (f ** 1.5)[:, None] * db(g)
+        seg *= (f ** 1.5)[:, None] * db(g - 2)
         i0 = int(a * SR)
         bed[i0:i0 + L] += seg[: n - i0]
     bed *= duck[:, None]
