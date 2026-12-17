@@ -1,6 +1,6 @@
 # Lembretes de conteúdo
 
-## [ ] Reel Instagram: Vidigal, o caçador de capoeiras
+## [x] Reel Instagram: Vidigal (roteiro pronto em GRAVACAO.md), o caçador de capoeiras
 
 **Ideia:** Major (depois brigadeiro) Miguel Nunes Vidigal, comandante da Guarda Real de Polícia do Rio. Ele perseguiu capoeiras, batuques e zungus desde o século XVIII e virou personagem de *Memórias de um Sargento de Milícias*. Liga direto com o vídeo do Francisco Congo (1824): é para Vidigal que o intendente escreve pedindo que os capoeiras sejam presos "para prompto castigo".
 
