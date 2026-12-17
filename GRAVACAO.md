@@ -64,6 +64,16 @@ Francisco não foi um caso isolado. No mesmo Arquivo Nacional existe um livro de
 
 E repara num detalhe: até a polícia discordava sobre como tratar isso. Em 1821, um intendente chamado José Inácio da Cunha escreveu ao príncipe Dom Pedro criticando as prisões e os açoites sem julgamento. Ele disse que, se o chicote resolvesse, não haveria mais um único capoeira, e mesmo assim os capoeiras continuavam. Ele perdeu essa discussão. Rezende, que pensava o contrário, é quem decidiu o destino de Francisco.
 
+E a pergunta é: funcionou? O intendente achava que sim. Segundo o Arquivo Nacional, na mesma resposta ao dono de Francisco, ele diz que as prisões estavam fazendo o número de capoeiras diminuir.
+
+Agora olha esta carta. É de 26 de junho de 1833, nove anos depois. Quem escreve é o chefe de polícia da Corte, para o ministro da Justiça. E o nome dele você talvez conheça: Eusébio de Queirós, o mesmo que, em 1850, daria nome à lei que proibiu o tráfico de africanos escravizados para o Brasil.
+
+Ele escreve: "Os capoeiras, que sempre mereceram aqui a maior vigilância da polícia, hoje infestam as ruas da cidade de um modo sobremaneira escandaloso, e não será fácil evitar as funestas consequências que daí resultam."
+
+"Infestam." Como se fossem uma praga. E ele pede de volta o poder de castigar sem processo os que fossem pegos em flagrante, "ainda contra a vontade dos senhores".
+
+Ou seja: a punição "para exemplo" não funcionou. Prenderam Francisco para assustar os outros, e nove anos depois a própria polícia admitia que os capoeiras estavam por toda a cidade. A capoeira resistiu.
+
 Então, o que a gente aprende com esse documento? Primeiro, que em 1824 "jogar capoeira" já era uma expressão que a polícia usava. Segundo, que bastava ser encontrado jogando, numa esquina, numa quarta-feira à tarde, para ir parar num navio-prisão. E terceiro, que no meio de toda essa violência, essas pessoas continuavam se encontrando e jogando. A polícia escrevia "canalha", "desordem", "perturbação". Eu leio esses papéis e vejo outra coisa: gente que, mesmo escravizada, fazia da rua um lugar seu.
 
 Hoje, quando a gente forma a roda, toca o berimbau e entra para jogar, a gente faz exatamente aquilo que levou Francisco para a Presiganga. A diferença é que hoje ninguém vai preso por isso. E isso custou caro para muita gente.

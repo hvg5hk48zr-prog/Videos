@@ -68,6 +68,16 @@ Francisco não foi um caso isolado. No mesmo Arquivo Nacional existe um livro de
 
 E repara num detalhe: até a polícia discordava sobre como tratar isso. Em 1821, um intendente chamado José Inácio da Cunha escreveu ao príncipe Dom Pedro criticando as prisões e os açoites sem julgamento. Ele disse que, se o chicote resolvesse, não haveria mais um único capoeira, e mesmo assim os capoeiras continuavam. Ele perdeu essa discussão. Rezende, que pensava o contrário, é quem decidiu o destino de Francisco.
 
+E a pergunta é: funcionou? O intendente achava que sim. Segundo o Arquivo Nacional, na mesma resposta ao dono de Francisco, ele diz que as prisões estavam fazendo o número de capoeiras diminuir.
+
+Agora olha esta carta. É de 26 de junho de 1833, nove anos depois. Quem escreve é o chefe de polícia da Corte, para o ministro da Justiça. E o nome dele você talvez conheça: Eusébio de Queirós, o mesmo que, em 1850, daria nome à lei que proibiu o tráfico de africanos escravizados para o Brasil.
+
+Ele escreve: "Os capoeiras, que sempre mereceram aqui a maior vigilância da polícia, hoje infestam as ruas da cidade de um modo sobremaneira escandaloso, e não será fácil evitar as funestas consequências que daí resultam."
+
+"Infestam." Como se fossem uma praga. E ele pede de volta o poder de castigar sem processo os que fossem pegos em flagrante, "ainda contra a vontade dos senhores".
+
+Ou seja: a punição "para exemplo" não funcionou. Prenderam Francisco para assustar os outros, e nove anos depois a própria polícia admitia que os capoeiras estavam por toda a cidade. A capoeira resistiu.
+
 Então, o que a gente aprende com esse documento? Primeiro, que em 1824 "jogar capoeira" já era uma expressão que a polícia usava. Segundo, que bastava ser encontrado jogando, numa esquina, numa quarta-feira à tarde, para ir parar num navio-prisão. E terceiro, que no meio de toda essa violência, essas pessoas continuavam se encontrando e jogando. A polícia escrevia "canalha", "desordem", "perturbação". Eu leio esses papéis e vejo outra coisa: gente que, mesmo escravizada, fazia da rua um lugar seu.
 
 Hoje, quando a gente forma a roda, toca o berimbau e entra para jogar, a gente faz exatamente aquilo que levou Francisco para a Presiganga. A diferença é que hoje ninguém vai preso por isso. E isso custou caro para muita gente.
@@ -87,6 +97,7 @@ Me conta aqui nos comentários: você já sabia que existia documento de alguém
 5. O requerimento de Domingos José Fontes na tela, com a legenda do trecho lido (texto em marca-texto).
 6. O parecer de Rezende, destacando "29", "cinco horas da tarde", "Presiganga", "três meses", "para exemplo". Na frase "para exemplo", pare tudo: silêncio, zoom, texto grande na tela.
 7. Tela dividida: "DIA 28" do dono e "DIA 29" da polícia.
+7b. Carta de Eusébio de Queirós (1833) na tela, destacando "infestão as ruas" e "funestas consequencias", e a assinatura "Chefe de Policia".
 8. Número na tela: "438 prisões por capoeira (1810–1821)", com o crédito "Algranti, via Arquivo Nacional".
 9. Final: você na roda ou com o berimbau, olhando para a câmera.
 
@@ -100,6 +111,7 @@ Em 29 de setembro de 1824, Francisco "de Nação Congo" e mais três homens escr
 • Arquivo Nacional, "A Capoeira Escrava nos documentos do Arquivo Nacional" (site Brasil Oitocentista): https://www.gov.br/arquivonacional/pt-br/sites_eventos/sites-tematicos-1/brasil-oitocentista/temas-oitocentistas/a-capoeira-escrava-nos-documentos-do-arquivo-nacional
 • Requerimento de Domingos José Fontes e parecer do Intendente Estevão Ribeiro de Rezende, 1824: BR_RJANRIO_AM_IJ6_0163
 • Ofício de Rezende a Miguel Nunes Vidigal, 9/12/1823: BR_RJANRIO_0E_COD_0327 v.1
+• Ofício de Eusébio de Queirós, chefe de polícia, ao ministro da Justiça, 26/6/1833: BR_RJANRIO_AM_IJ6_0166
 • Códice 403 (registro de prisões): BR_RJANRIO_0E_COD_0403 v.1. Contagem de 438 prisões: Leila M. Algranti (1983, p. 258), citada pelo Arquivo Nacional.
 
 📚 Livros
@@ -159,6 +171,8 @@ Você já tinha visto um documento desses? 👇
 - O Arquivo Nacional data o parecer de 6/12/1824, mas o texto do parecer diz "29 do mês passado", o que indicaria outubro. Por isso o roteiro não dá a data da resposta.
 - A sinopse do livro da Rossana Nunes fala de um Francisco Congo preso em março de 1818, numa situação "inventada pelos soldados". Pode ser outra prisão do mesmo homem ou outra pessoa. Não diga que o livro conta a prisão de 1824 até alguém conferir.
 - "para exemplo delle, e dos mais escravos" está na 1ª página do parecer (a imagem que temos). A continuação ("e conseguir o sossego da cidade...") está na página seguinte, que o Arquivo Nacional transcreve mas não mostra; na tela, mostre a 1ª parte no manuscrito e a 2ª como texto, com crédito ao AN. O AN escreve "andado"; usei "anda", que deve ser a leitura correta, mas confira se conseguir a página.
+- "Uma espécie de praga" é interpretação do texto do Arquivo Nacional, não palavra de Eusébio. As palavras dele são "infestam" e "funestas consequências"; no roteiro, "como se fossem uma praga" é dito como leitura sua.
+- "As prisões estavam fazendo o número de capoeiras diminuir" está na continuação do parecer, que só conhecemos pela descrição do Arquivo Nacional.
 - Não use "200 chibatadas" (só aparece em revista, não nos documentos).
 - Não diga que esse é "o primeiro registro" de alguém jogando capoeira; não foi verificado.
 - 29/09/1824 foi uma quarta-feira, dia de São Miguel. Não afirmei que era folga.
